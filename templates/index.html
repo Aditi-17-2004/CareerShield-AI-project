@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="cache-control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerShield AI — Recruitment Safety</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07101d;--panel:#0d1b2b;--panel2:#10233a;--line:#203953;--text:#f5f9ff;--muted:#9fb2ca;--blue:#28b7f5;--blue2:#177ee0;--red:#ff6975;--yellow:#ffc53d;--green:#45e398}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 10% 0,#15365c 0,#07101d 38%,#050b13 100%);min-height:100vh}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:20;background:rgba(5,12,22,.85);backdrop-filter:blur(14px);border-bottom:1px solid #14283e}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px}.shield{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#42caff,#1976e6);box-shadow:0 10px 30px #087acb55}
+.nav button,.btn{font:inherit;cursor:pointer}.nav button{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:9px}.nav button.active,.nav button:hover{background:#11263e;color:#fff}
+.hero{max-width:1150px;margin:auto;text-align:center;padding:55px 22px 32px}.eyebrow{display:inline-block;border:1px solid #245a82;color:#8edfff;background:#0a2136;border-radius:999px;padding:7px 13px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-.05em;margin:19px 0 14px}h1 span{background:linear-gradient(90deg,#fff,#38c4ff);-webkit-background-clip:text;color:transparent}
+.hero p{max-width:710px;margin:auto;color:var(--muted);line-height:1.7}.shell{max-width:1150px;margin:auto;padding:10px 22px 70px}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.card{background:linear-gradient(180deg,#10233ae8,#091827f5);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px #0004}.head{padding:21px 24px 8px}.head h2{margin:0;font-size:17px}.head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.workspace{padding:10px 24px 24px}textarea{width:100%;min-height:235px;resize:vertical;background:#071321;border:1px solid #29445f;color:#eef7ff;border-radius:14px;padding:17px;font:13px/1.65 ui-monospace,Consolas,monospace;outline:0}textarea:focus{border-color:#2cbcff;box-shadow:0 0 0 3px #2cbcff1a}
+.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:11px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:800}.primary{background:linear-gradient(135deg,#43c9ff,#1c8fe8);color:#00101c}.secondary{background:#142a42;color:#e4f1ff;border:1px solid #2b4864}.btn:disabled{opacity:.55;cursor:not-allowed}.push{margin-left:auto}
+.features{padding:4px 24px 23px}.feature{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff0b}.feature:last-child{border:0}.icon{width:36px;height:36px;border-radius:10px;background:#102a44;display:grid;place-items:center;flex:none}.feature b{font-size:13px}.feature p{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 24px 23px}.stat{padding:14px;border-radius:12px;background:#091828;border:1px solid #1c344d}.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:11px}
+.result{display:none;margin-top:18px}.scorebox{text-align:center;padding:28px 20px;border-bottom:1px solid var(--line)}.ring{width:155px;height:155px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:conic-gradient(var(--red) var(--deg),#18304a 0);position:relative}.ring:after{content:"";position:absolute;inset:11px;border-radius:50%;background:#091827}.inner{position:relative;z-index:1}.inner strong{display:block;font-size:39px;letter-spacing:-2px}.inner small{color:var(--muted)}.risk{display:inline-block;padding:7px 13px;border-radius:999px;font-size:11px;font-weight:800}.high{background:#451c28;color:#ff8c96}.medium{background:#493b17;color:#ffd46b}.low{background:#123d2c;color:#67e9a7}.info{background:#16304a;color:#8fdfff}
+.flags{padding:22px 25px}.flags h2{font-size:16px;margin:0 0 13px}.flag{padding:14px;border-radius:12px;background:#081524;border:1px solid #1a314a;border-left:4px solid var(--yellow);margin-bottom:9px}.flag.high{border-left-color:var(--red)}.flag.low{border-left-color:var(--green)}.flagtitle{font-weight:800;font-size:13px}.meta{color:var(--muted);font-size:10px;margin-left:5px}.flag p{margin:6px 0 0;color:#b8c9dc;font-size:11px;line-height:1.5}
+.recommend{padding:15px 17px;border-radius:12px;background:#0a2a41;border:1px solid #1d80b7;font-size:12px;line-height:1.55}.disclaimer{margin-top:11px;color:#71869f;font-size:10px;line-height:1.5;font-style:italic}
+.page{display:none}.page.active{display:block}.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.tool{padding:21px 24px}.tool h2{font-size:16px;margin:0 0 5px}.tool p{font-size:11px;color:var(--muted);line-height:1.5}.upload{border:1px dashed #2a587a;border-radius:12px;padding:22px;text-align:center;background:#081625}.upload input{max-width:100%}.verifyrow{display:flex;gap:8px}.verifyrow input{flex:1;background:#071321;border:1px solid #29445f;border-radius:10px;color:white;padding:11px}.verify-result{margin-top:13px;font-size:11px}
+.history-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid #ffffff0b}.history-item p{font-size:12px;line-height:1.5;margin:0}.date{font-size:10px;color:#71869f;margin-top:5px}.pill{font-size:10px;font-weight:800;padding:6px 9px;border-radius:999px;height:max-content}.list{padding:0 24px 24px}.empty{text-align:center;padding:32px;color:var(--muted);font-size:12px}
+.footer{text-align:center;color:#617791;font-size:10px;padding:15px}.toast{display:none;position:fixed;right:20px;bottom:20px;z-index:50;background:#142a42;border:1px solid #2c4966;padding:12px 15px;border-radius:10px;font-size:12px;box-shadow:0 15px 40px #0007}
+@media(max-width:850px){.grid,.tools{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.push{margin-left:0}}@media(max-width:560px){.nav{padding:0 3%}.hero{padding-top:40px}.workspace,.features,.flags,.list{padding-left:16px;padding-right:16px}.head{padding-left:16px;padding-right:16px}.stats{padding-left:16px;padding-right:16px}.verifyrow{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="brand"><div class="shield">🛡️</div>CareerShield AI</div>
+  <div>
+    <button id="navAnalyze" class="active" onclick="page('analyze')">Analyze</button>
+    <button id="navTools" onclick="page('tools')">Tools</button>
+    <button id="navHistory" onclick="page('history')">History</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Explainable AI • Recruitment Safety</div>
+  <h1>Check before you <span>trust.</span></h1>
+  <p>Analyze job messages, offer letters and screenshots for common recruitment-risk indicators. CareerShield shows the evidence behind its AI-assisted assessment.</p>
+</section>
+
+<main class="shell">
+<section id="analyze" class="page active">
+  <div class="grid">
+    <div class="card">
+      <div class="head"><h2>🔎 Analyze a job opportunity</h2><p>Paste an email, WhatsApp message, offer text or job description.</p></div>
+      <div class="workspace">
+        <textarea id="jobText" maxlength="15000" placeholder="Example: Congratulations! You are selected..."></textarea>
+        <div class="actions">
+          <button class="btn primary" id="analyzeBtn" onclick="analyze()">Analyze opportunity</button>
+          <button class="btn secondary" onclick="clearText()">Clear</button>
+          <button class="btn secondary push" onclick="demo()">Load demo</button>
+        </div>
+        <div style="font-size:10px;color:var(--muted);margin-top:9px"><span id="count">0</span>/15,000 characters</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="head"><h2>What we check</h2></div>
+      <div class="features">
+        <div class="feature"><div class="icon">💳</div><div><b>Payment requests</b><p>Fees, deposits, registration charges and payment language.</p></div></div>
+        <div class="feature"><div class="icon">⏱️</div><div><b>Pressure signals</b><p>Urgent or time-limited language.</p></div></div>
+        <div class="feature"><div class="icon">💬</div><div><b>Contact patterns</b><p>WhatsApp, Telegram and informal channels.</p></div></div>
+        <div class="feature"><div class="icon">🎯</div><div><b>Selection claims</b><p>Guaranteed jobs or no-interview selection.</p></div></div>
+        <div class="feature"><div class="icon">🔗</div><div><b>Link & domain signals</b><p>Shortened links and website/email mismatches.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="card result">
+    <div class="scorebox">
+      <div id="ring" class="ring" style="--deg:0deg"><div class="inner"><strong id="score">0</strong><small>/100</small></div></div>
+      <span id="risk" class="risk low">LOW RISK</span>
+      <div id="engine" style="font-size:10px;color:var(--muted);margin-top:9px"></div>
+    </div>
+    <div class="flags">
+      <h2>Detected risk indicators</h2>
+      <div id="flagList"></div>
+      <div class="recommend"><b>Recommended next step</b><br><span id="recommendation"></span></div>
+      <div class="disclaimer" id="disclaimer"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="head"><h2>📊 Your analysis overview</h2></div>
+    <div class="stats">
+      <div class="stat"><strong id="total">0</strong><span>Total analyzed</span></div>
+      <div class="stat"><strong id="high">0</strong><span>High risk</span></div>
+      <div class="stat"><strong id="medium">0</strong><span>Medium risk</span></div>
+      <div class="stat"><strong id="low">0</strong><span>Low risk</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="tools" class="page">
+  <div class="tools">
+    <div class="card tool">
+      <h2>📸 Screenshot OCR Analyzer</h2><p>Upload a screenshot of a job message. OCR extracts the text and sends it through the same risk engine.</p>
+      <div class="upload">
+        <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp">
+        <div style="margin-top:12px"><button class="btn primary" onclick="uploadImage()">Extract & Analyze</button></div>
+      </div>
+      <div id="ocrText" style="display:none;margin-top:12px"></div>
+      <div id="ocrResult" style="display:none;margin-top:14px">
+        <div style="border-top:1px solid var(--line);padding-top:14px">
+          <div style="font-size:12px;font-weight:800;margin-bottom:10px">🛡️ OCR Risk Assessment</div>
+          <div id="ocrScoreLine" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"></div>
+          <div id="ocrFlags" style="margin-top:12px"></div>
+          <div id="ocrRecommendation" class="recommend" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card tool">
+      <h2>🌐 Basic Website Verification</h2><p>Inspect URL format, HTTPS and a few transparent signals. This does not prove ownership or legitimacy.</p>
+      <div class="verifyrow"><input id="url" placeholder="https://company.com"><button class="btn primary" onclick="verifyUrl()">Check</button></div>
+      <div id="verifyResult" class="verify-result"></div>
+    </div>
+  </div>
+  <div class="card tool" style="margin-top:18px">
+    <h2>🇮🇳 Multilingual detection</h2>
+    <p>CareerShield includes starter Hindi and Marathi rule patterns for common payment and urgency phrases. For the hackathon, expand the multilingual training dataset before claiming broad language coverage.</p>
+  </div>
+</section>
+
+<section id="history" class="page">
+  <div class="card">
+    <div class="head" style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><h2>📚 Analysis history</h2><p>Latest 50 analyses stored locally in SQLite.</p></div><button class="btn secondary" onclick="clearHistory()">Clear history</button></div>
+    <div id="historyList" class="list"></div>
+  </div>
+</section>
+</main>
+<div class="footer">CareerShield AI • AI-assisted risk assessment • Verify important job details independently.</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+$("jobText").addEventListener("input",()=>$("count").textContent=$("jobText").value.length);
+function page(name){
+  ["analyze","tools","history"].forEach(x=>$(x).classList.toggle("active",x===name));
+  ["navAnalyze","navTools","navHistory"].forEach(x=>$(x).classList.remove("active"));
+  $("nav"+name[0].toUpperCase()+name.slice(1)).classList.add("active");
+  if(name==="history") loadHistory();
+}
+function toast(m){$("toast").textContent=m;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
+function demo(){
+  $("jobText").value=`Congratulations! You have been selected for Software Engineer position.
+Pay Rs 2999 registration fee to confirm your job.
+Contact us on WhatsApp immediately.`;
+  $("jobText").dispatchEvent(new Event("input"));
+}
+function clearText(){$("jobText").value="";$("jobText").dispatchEvent(new Event("input"));$("result").style.display="none"}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+async function analyzeText(value){
+  const r=await fetch("/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:value})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"Analysis failed");render(d);loadSummary();return d
+}
+async function analyze(){
+  const value=$("jobText").value.trim();if(value.length<10){toast("Enter a job message first.");return}
+  $("analyzeBtn").disabled=true;$("analyzeBtn").textContent="Analyzing...";
+  try{await analyzeText(value);toast("Analysis completed.")}catch(e){toast(e.message)}finally{$("analyzeBtn").disabled=false;$("analyzeBtn").textContent="Analyze opportunity"}
+}
+function render(d){
+  $("result").style.display="block";$("score").textContent=d.risk_score;$("ring").style.setProperty("--deg",(d.risk_score*3.6)+"deg");
+  $("risk").textContent=d.risk_level+" RISK";$("risk").className="risk "+d.risk_level.toLowerCase();
+  $("engine").textContent=d.engine+(d.ml_score!==null?` • ML ${d.ml_score}/100 • Rules ${d.rule_score}/100`:"");
+  $("recommendation").textContent=d.recommendation;$("disclaimer").textContent=d.disclaimer;
+  $("flagList").innerHTML=d.red_flags.length?d.red_flags.map(f=>`<div class="flag ${f.severity.toLowerCase()}"><div class="flagtitle">${esc(f.label)} <span class="meta">${esc(f.severity)}</span></div><p><b>Matched:</b> "${esc(f.matched)}"</p><p>${esc(f.explanation)}</p></div>`).join(""):"<div class='empty'>No specific red-flag pattern was detected.</div>";
+  $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function uploadImage(){
+  const f=$("imageFile").files[0];if(!f){toast("Select an image first.");return}
+  const fd=new FormData();fd.append("image",f);toast("Running OCR + risk analysis...");
+  try{
+    const r=await fetch("/upload",{method:"POST",body:fd});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||"OCR failed");
+
+    // Show the extracted OCR text.
+    $("ocrText").style.display="block";
+    $("ocrText").innerHTML="<div style='font-size:10px;color:var(--muted);margin-bottom:5px'>Extracted text</div><div style='background:#071321;border:1px solid #29445f;border-radius:10px;padding:12px;font:11px/1.5 ui-monospace;white-space:pre-wrap;max-height:260px;overflow:auto'>"+esc(d.extracted_text)+"</div>";
+
+    // Show the OCR-specific risk result directly inside the Tools page.
+    $("ocrResult").style.display="block";
+    const levelClass=(d.risk_level||"LOW").toLowerCase();
+    $("ocrScoreLine").innerHTML=`<span class="risk ${levelClass}">${esc(d.risk_level)} RISK</span><strong style="font-size:28px">${esc(d.risk_score)}<span style="font-size:12px;color:var(--muted)">/100</span></strong><span style="font-size:10px;color:var(--muted)">${esc(d.engine||"")}${d.ml_score!==null?` • ML ${esc(d.ml_score)}/100 • Rules ${esc(d.rule_score)}/100`:""}</span>`;
+
+    $("ocrFlags").innerHTML=d.red_flags&&d.red_flags.length
+      ? `<div style="font-size:11px;font-weight:800;margin-bottom:8px">Detected indicators</div>`+d.red_flags.map(f=>`<div class="flag ${String(f.severity).toLowerCase()}" style="margin-bottom:8px"><div class="flagtitle">${esc(f.label)} <span class="meta">${esc(f.severity)}</span></div><p><b>Matched:</b> "${esc(f.matched)}"</p><p>${esc(f.explanation)}</p></div>`).join("")
+      : `<div class="empty">No specific red-flag pattern was detected.</div>`;
+
+    $("ocrRecommendation").innerHTML=`<b>Recommended next step</b><br>${esc(d.recommendation||"")}<div class="disclaimer">${esc(d.disclaimer||"")}</div>`;
+
+    // Also render the full assessment in the main Analyze section and refresh history.
+    render(d);
+    loadSummary();
+    toast("OCR + risk analysis completed.");
+  }catch(e){toast(e.message)}
+}
+async function verifyUrl(){
+  const u=$("url").value.trim();if(!u){toast("Enter a URL.");return}
+  try{
+    const r=await fetch("/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:u})});
+    const d=await r.json();if(!r.ok)throw new Error(d.error);
+    const level=(d.risk_level||"LOW").toLowerCase();
+    const signals=(d.signals||[]).map(s=>`<div style='margin-top:8px'><span class='risk ${String(s.severity).toLowerCase()==="info"?"info":String(s.severity).toLowerCase()}'>${esc(s.severity)}</span> ${esc(s.message)}${s.points?` <span style="color:#71869f">(+${esc(s.points)})</span>`:""}</div>`).join("");
+    $("verifyResult").innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+        <div><div style="font-weight:800;font-size:13px">${esc(d.domain)}</div><div style="color:#71869f;font-size:10px;margin-top:3px">URL risk assessment</div></div>
+        <div style="text-align:right"><span class="risk ${level}">${esc(d.risk_level)} RISK</span><div style="font-size:26px;font-weight:900;margin-top:3px">${esc(d.risk_score)}<span style="font-size:11px;color:#71869f">/100</span></div></div>
+      </div>
+      <div style="font-size:11px;font-weight:800;margin-bottom:5px">Detected URL signals</div>
+      ${signals}
+      <div style="margin-top:12px;padding:10px;border-radius:10px;background:#0b1a2b;color:#c5d4e5;font-size:11px"><b>Recommendation</b><br>${esc(d.recommendation||"")}</div>
+      <div style="margin-top:9px;color:#71869f">${esc(d.note)}</div>`;
+  }catch(e){toast(e.message)}
+}
+async function loadSummary(){try{const r=await fetch("/history"),d=await r.json();$("total").textContent=d.summary.total;$("high").textContent=d.summary.high;$("medium").textContent=d.summary.medium;$("low").textContent=d.summary.low}catch(e){}}
+async function loadHistory(){
+  $("historyList").innerHTML="<div class='empty'>Loading...</div>";
+  try{const r=await fetch("/history"),d=await r.json();if(!d.items.length){$("historyList").innerHTML="<div class='empty'>No analyses yet.</div>";return}
+  $("historyList").innerHTML=d.items.map(i=>`<div class="history-item"><div><p>${esc(i.text)}</p><div class="date">${new Date(i.created_at).toLocaleString()}</div></div><span class="pill risk ${i.risk_level.toLowerCase()}">${i.risk_level} • ${i.risk_score}</span></div>`).join("")
+  }catch(e){$("historyList").innerHTML="<div class='empty'>Could not load history.</div>"}
+}
+async function clearHistory(){if(!confirm("Clear all saved history?"))return;await fetch("/clear-history",{method:"DELETE"});loadHistory();loadSummary();toast("History cleared.")}
+loadSummary();
+</script>
+</body>
+</html>
