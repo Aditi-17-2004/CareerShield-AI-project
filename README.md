@@ -1,8 +1,19 @@
+
 # 🛡️ CareerShield AI
 
 ### AI-Powered Job Scam Risk Detection & Recruitment Safety Platform
 
 > **Check before you trust.**
+
+---
+
+## 🚀 Live Demo
+
+🌐 **Try CareerShield AI:** [Launch Application](https://careershield-ai-vishwajit.streamlit.app/)
+
+Experience AI-powered job scam detection, screenshot OCR, website risk verification, and recruitment safety analysis.
+
+---
 
 CareerShield AI is an explainable AI-assisted web application that helps job seekers identify common recruitment-risk indicators in job offers, emails, WhatsApp messages, screenshots, and recruitment URLs.
 
